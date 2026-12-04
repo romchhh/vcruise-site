@@ -10,6 +10,20 @@ const LEGACY_TELEGRAM_LINKS = new Set([
   "http://t.me/vcruise",
 ]);
 
+const LEGACY_INSTAGRAM_LINKS = new Set([
+  "",
+  "https://www.instagram.com/vcruise",
+  "https://instagram.com/vcruise",
+  "https://www.instagram.com/vcruise/",
+]);
+
+const LEGACY_FACEBOOK_LINKS = new Set([
+  "",
+  "https://www.facebook.com/vcruise",
+  "https://facebook.com/vcruise",
+  "https://www.facebook.com/vcruise/",
+]);
+
 function resolvePhone(stored: string | undefined) {
   const value = stored?.trim();
   if (!value || value === PLACEHOLDER_PHONE) return siteConfig.phone;
@@ -30,6 +44,22 @@ function resolveSocialTelegram(stored: string | undefined) {
   return value;
 }
 
+function resolveSocialInstagram(stored: string | undefined) {
+  const value = stored?.trim();
+  if (!value || LEGACY_INSTAGRAM_LINKS.has(value)) {
+    return siteConfig.social.instagram;
+  }
+  return value;
+}
+
+function resolveSocialFacebook(stored: string | undefined) {
+  const value = stored?.trim();
+  if (!value || LEGACY_FACEBOOK_LINKS.has(value)) {
+    return siteConfig.social.facebook;
+  }
+  return value;
+}
+
 /** Merges CMS settings over static/env defaults for public pages. */
 export function resolveSiteSettings(): SiteSettings & {
   name: string;
@@ -45,8 +75,8 @@ export function resolveSiteSettings(): SiteSettings & {
     email: settings.email || siteConfig.email,
     phone: resolvePhone(settings.phone),
     phoneDisplay: resolvePhoneDisplay(settings.phoneDisplay),
-    socialInstagram: settings.socialInstagram || siteConfig.social.instagram,
-    socialFacebook: settings.socialFacebook || siteConfig.social.facebook,
+    socialInstagram: resolveSocialInstagram(settings.socialInstagram),
+    socialFacebook: resolveSocialFacebook(settings.socialFacebook),
     socialTelegram: resolveSocialTelegram(settings.socialTelegram),
     telegramUsername:
       settings.telegramUsername || siteConfig.messengers.telegramUsername,

@@ -25,8 +25,8 @@ export const siteConfig = {
     addressCountry: "UA",
   },
   social: {
-    instagram: "https://www.instagram.com/vcruise",
-    facebook: "https://www.facebook.com/vcruise",
+    instagram: "https://www.instagram.com/vcruise.com.ua/",
+    facebook: "https://www.facebook.com/share/19og8ApdRL/",
   },
   messengers: {
     /** Повне посилання; якщо порожнє — збирається з telegramUsername */
